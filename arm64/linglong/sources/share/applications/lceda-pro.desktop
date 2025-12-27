@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Keywords=PCB;LCEDA;嘉立创EDA;LC;EDA
+Name=嘉立创EDA (专业版)
+Name[en_US]=LCEDA (Pro)
+Comment=Free,powerful and easy-to-use online circuit design software
+Comment[zh_CN]=免费,强大,易用的在线电路设计软件
+Icon=lceda-pro
+Exec=/opt/apps/cn.lceda.pro/files/bin/cn.lceda.pro %F
+Categories=Office;Development;
+MimeType=application/eprj
+

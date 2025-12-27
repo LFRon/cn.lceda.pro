@@ -1,0 +1,53 @@
+version: "1"
+
+package:
+  id: cn.lceda.pro
+  name: 嘉立创EDA专业版
+  version: 3.2.65.0
+  kind: app
+  description: |
+    嘉立创EDA专业版是国产板级EDA设计软件,这是它的Linux原生版本
+
+base: org.deepin.base/25.2.1
+runtime: 
+##Add GTK3 & GTK4 Fcitx5-Frontend
+command:
+  - "/opt/apps/cn.lceda.pro/files/bin/cn.lceda.pro"
+
+sources:
+    - kind: file
+      url: https://image.lceda.cn/files/lceda-pro-linux-arm64-3.2.65.zip
+      digest: f6ed16d7e1b711217789360237d167f4ff305a2352b7a2e7ed5421fabbe7b6f8
+
+build: |
+    ## 环境设置
+    set -x
+    SOURCES="linglong/sources"
+    export PATH=$PATH:/usr/libexec/linglong/builder/helper
+    BINNAME=${LINGLONG_APPID}
+    # 初始化准备,防止重新构建时上次生成的文件未删除
+    cd ${SOURCES}
+    
+    # 重命名压缩包
+    mv ../sources/*.zip ../sources/target.zip
+    
+    # 删除多余目录
+    rm -rf ${LINGLONG_APPID}
+    
+    # 解压压缩包
+    mkdir cache && unzip ../../sources/target.zip
+    # 移动出应用本体目录
+    mv ./cache/lceda-pro ./${LINGLONG_APPID}
+    # 删除多余文件
+    rm -rf ./cache
+
+    # 写入启动脚本
+    echo "#!/bin/bash" > bin/${BINNAME}
+    echo "exec \"${PREFIX}/${LINGLONG_APPID}/lceda-pro\" \"--no-sandbox\" \"\$@\"" >> bin/${BINNAME}
+    chmod +x bin/${BINNAME}
+
+    # 进行安装
+    cp -a bin $PREFIX
+    cp -a ${LINGLONG_APPID} $PREFIX
+    cp -a share $PREFIX
+    cp -a libs $PREFIX/lib
